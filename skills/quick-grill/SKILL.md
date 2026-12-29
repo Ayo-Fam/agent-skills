@@ -1,6 +1,6 @@
 ---
 name: quick-grill
-description: "Short interview before drafting a new capability, product or feature, or on \"grill me\". Not for fixes, refactors, copy edits, settled scope or opt-outs. Not a new app's full spec (app-build-workflow)."
+description: "Short interview before drafting a new capability, product or feature, or on \"grill me\". Not for fixes, refactors, copy edits, settled scope or opt-outs. Not a new app's full spec."
 user-invocable: true
 argument-hint: "[topic-or-decision-to-align-on]"
 ---
