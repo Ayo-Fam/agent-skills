@@ -1,0 +1,10 @@
+{
+  "interface": {
+    "display_name": "Security Intelligence",
+    "short_description": "Review security, dependencies, secrets and risky operations",
+    "default_prompt": "Use $security-intelligence for this security task, selecting its relevant internal mode."
+  },
+  "policy": {
+    "allow_implicit_invocation": false
+  }
+}

@@ -1,0 +1,11 @@
+# Provider preflight and output recovery
+
+Use before selecting or changing a video generation API. [Google's current video documentation](https://aistudio.google.com/docs/video) reports the Gemini API Veo 3.1 preview family retired on 2026-10-22 (checked 2026-11-02). A different product may expose related models under different endpoints, credentials and billing. A model's name does not establish compatibility. Successors Google names (deprecations page, checked 2026-11-30): `gemini-omni-1.2-flash` (Gemini Omni Flash, Interactions API) or the GA Veo models on the Gemini Enterprise Agent Platform. Either one changes the API family, so the user chooses.
+
+1. Inspect the existing SDK, pinned API and current provider docs. Confirm account availability, input modes, duration/aspect options, content restrictions, price and the user's authorized generation scope. Do not call a retired endpoint as a discovery probe or silently migrate a paid integration.
+2. Record the exact request and response contract. Long-running operations and interaction APIs are distinct adapters. A completed result may expose a URI rather than inline base64. Unknown or missing result fields mean incomplete evidence, not a successfully saved clip.
+3. Save the accepted operation/interaction identity with the request fingerprint before polling. Bound each request and the overall wait. Resume the same identity after timeout; reconcile an uncertain submission before any new billable attempt. A local timeout does not prove provider cancellation.
+4. Retrieve only the documented output URL through the provider's supported authenticated route. Do not forward credentials to arbitrary result URLs or redirects. Bound the download, validate its media type and decode the complete file. Publish the final local filename only after a successful download/decode; retain pending/failed state separately.
+5. Inspect the actual render against the brief. Report the adapter/model, measured file properties, observed status and any remaining taste decision. Publication is a separate action.
+
+Offline adapter tests should cover retired-model rejection before submit, completed URI output, malformed completed output, provider error, pending timeout/resume and interrupted download. Use synthetic responses and media; do not incur generation charges to test control flow.
