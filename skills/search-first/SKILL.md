@@ -1,6 +1,6 @@
 ---
 name: search-first
-description: "Find suitable existing code, packages, tools, or integrations before custom implementation. Record adoption tradeoffs; excludes business research, knowledge routing, and unjustified dependency stacking."
+description: "Find suitable existing code, packages, tools, or integrations before custom implementation. Record adoption tradeoffs; excludes business research, knowledge routing, and unjustified dependency stacking. Not external research without a build decision (research)."
 user-invocable: true
 argument-hint: "[capability you need]"
 ---
@@ -28,15 +28,16 @@ implementation.
    interface that would satisfy it.
 2. **Parallel search** - repo first (search/glob through relevant modules and tests), then package
    registries, then MCP servers, then the skill catalog, then GitHub for maintained OSS.
-3. **Evaluate** - score candidates on functionality fit, maintenance, community, docs, license, and
-   dependency weight.
+3. **Evaluate** - score each candidate 0-10 (10 best) on each of: functionality fit, maintenance,
+   community, docs, license, and dependency weight.
 4. **Decide** - adopt, extend, compose, or build (matrix below).
 5. **Implement** - install/configure the adopted path, or write minimal custom code informed by the
    research.
 6. **Verify the adoption** - exercise the adopted tool once on a representative case and record
    the observed output (what was run, what it actually produced). Pass = the recorded output shows
    the capability satisfying the defined need; a failure reopens the decision (extend, compose,
-   or build) instead of shipping on promise alone.
+   or build) instead of shipping on promise alone. If install is not approved, end as
+   "recommendation delivered, adoption unverified".
 
 ## Decision matrix
 

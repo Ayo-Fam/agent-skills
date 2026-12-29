@@ -27,7 +27,7 @@ Split the receipt into single claims and check each one yourself. Report three l
 
 ## 2. Survey every machine
 
-Run the survey on each machine. It prints every clone of the repository, with branch, uncommitted files, stashes, worktrees, commits behind `origin/main` and branches holding commits that are on no remote.
+Run the survey on each machine in the owner's fleet record or inventory; if there is none, ask which machines to cover. Report any machine you cannot reach; never skip it silently. It prints every clone of the repository, with branch, uncommitted files, stashes, worktrees, commits behind `origin/main` and branches holding commits that are on no remote.
 
 ```sh
 bash "$skill_dir/scripts/survey.sh" <owner>/<repo>
@@ -109,7 +109,7 @@ For a branch with wanted, unmerged work:
 | Request | Observed proof |
 | --- | --- |
 | Verify a handoff | Each claim listed as confirmed, not checked or contradicted, with the gate's exit status on the merged commit |
-| Clean the machines | On every machine: `HEAD` equals `origin/main`, one branch, one worktree, no uncommitted files, no stash, ignored-file count unchanged |
+| Clean the machines | On every machine: `HEAD` equals `origin/main`, one branch, one worktree, no uncommitted files, no stash, ignored-file count unchanged, except items the owner kept or a live session holds, each listed with the reason |
 | Land or retire the branches | `git ls-remote --heads origin` lists the agreed branches only, no open pull request, each bundle restore-tested and its location reported |
 | Any of them | The final report names what was not checked, where the archives are, and what was left alone and why |
 

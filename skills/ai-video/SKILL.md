@@ -17,10 +17,13 @@ the frames; whether a clip is good enough to publish is a viewed-render judgment
 2. **Write a cinematic prompt** - name the shot (dolly / tracking / aerial / close-up), the motion,
    the lighting and mood. One scene, 5–8s. Multi-scene → split into separate generations.
 3. **Submit once** using the verified provider adapter; save its operation or interaction identity.
+   Before this paid call, check `command -v ffprobe` and `command -v ffmpeg`; if either is missing,
+   report verification blocked and do not submit.
 4. **Poll** with a finite deadline and per-request timeout; inspect errors before decoding output.
    On timeout preserve the operation ID and report pending status; do not submit a duplicate job.
 5. **Resolve output** using the verified adapter: retrieve a documented URI or decode documented bytes.
-6. **Review the actual render** - is this publishable? Cut or regenerate if not. Identity or scene drift
+6. **Review the actual render** - is this publishable? Cut or regenerate if not (at most 2
+   regenerations per clip within approved spend, then stop and ask the owner). Identity or scene drift
    across the clip means the prompt spanned more than one scene; tighten and regenerate.
 
 ## Models
@@ -89,9 +92,10 @@ publishable is a taste judgment, not an automated check - say so.
 
 ```
 ffprobe -v error -show_format -show_streams <output.mp4>   # duration, aspect, codec
+ffmpeg -v error -i <output.mp4> -f null -                 # full decode; expect no output
 ```
 
-Pass = the file exists, decodes, its duration ≈ the requested duration, its aspect ratio
+Pass = the file exists, decodes, its duration is within 0.5 s of the requested duration, its aspect ratio
 matches the brief, and it carries a real video stream. A saved base64 blob ffprobe can't parse is a FAIL.
 
 ## Constraints

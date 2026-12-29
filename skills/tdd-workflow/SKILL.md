@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow
-description: "Use when implementing or changing observable behavior, including a reproduced bug fix, or when retrospectively verifying existing behavior. NOT for documentation-only edits, generated output, or routine nonbehavioral configuration changes."
+description: "Use when implementing or changing observable behavior, including a reproduced bug fix, or when retrospectively verifying existing behavior. NOT for documentation-only edits, generated output, or routine nonbehavioral configuration changes. Diagnosis first: debug."
 user-invocable: true
 argument-hint: "[task, bug, or path/to/plan.md]"
 ---

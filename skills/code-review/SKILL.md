@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review a diff or PR, read-only, for defects and spec gaps. Not for security (security-intelligence), redesign (architecture-review) or shipping (a release pipeline)."
+description: "Review a diff or PR, read-only, for defects and spec gaps. Not for security (security-intelligence), redesign (architecture-review), downstream-risk proof (blast-radius) or shipping (a release pipeline)."
 ---
 
 # Code Review - findings supported by the changed behavior

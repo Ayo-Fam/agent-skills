@@ -1,11 +1,11 @@
 ---
 name: ast-validation
-description: "Validate or edit structured files (JSON, YAML, TOML, schemas, manifests, configs, source) with a real parser and schema, or read a parser or schema failure."
+description: "Validate or make structure-aware edits to data and config files (JSON, YAML, TOML, schemas, manifests) with a real parser and schema, or read a parser or schema failure. Not for ordinary code edits or runtime QA (a QA skill)."
 ---
 
 # Overview
 
-Use it when validating JSON, schemas, manifests, source files or generated runtime configs, or when a parser or schema error needs interpreting. A request to validate is not a request to implement a validator.
+Use it when validating JSON, schemas, manifests or generated runtime configs, or when a parser or schema error needs interpreting. A request to validate is not a request to implement a validator.
 
 ## Structured Parsing
 

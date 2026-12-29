@@ -20,14 +20,15 @@ pan-crop) and skip `ai-video`; generated clips never stand in for completed clie
    ratio and duration.
 2. **Generate clips** via `ai-video`. For an ad, generate 3 clips to a hook → value → CTA structure.
    A clip off-brief means a weak prompt - regenerate that clip with a tighter one (subject + camera +
-   lighting); don't ship the miss.
+   lighting); don't ship the miss. After 2 regenerations of a clip, stop and report.
 3. **Assemble** - FFmpeg concat/overlay/crop into `video/final`. Clips with mismatched codecs or
    resolutions must be normalized (re-encoded to a common format) before a `-c copy` concat: a mismatched
    concat exits 0 and still decodes, so compare each clip's `ffprobe` width, height, frame rate and codec
    first, and the output duration against the sum of the inputs after.
 4. **Package** - apply the hook the brief names (long-form opener, short-form opener or scroll-interrupt); the
    first 5–15s must earn the watch. Thumbnail + title, mobile-first readable at 120px, ≤3
-   colors, not covering the hero, not repeating the title. Unreadable overlay text at mobile size →
+   colors, not covering the hero, not repeating the title. Check it by viewing the thumbnail scaled to 120 px
+   wide and confirming the text reads. Unreadable overlay text at mobile size →
    increase size and add a stroke or box, then feed-test again.
 5. **Prepare a distribution checklist** - processing checks, thumbnail/title preview, a question
    comment, app smart-links, and a community-post draft. Upload, pinning, and scheduling require
@@ -58,7 +59,8 @@ Retention and content strategy are out of scope for this production workflow.
 ## Output contract
 
 A finished, formatted MP4 in `video/final/` matching the brief and the destination spec, with source
-clips in `video/raw/` and a thumbnail in `video/thumbnails/`. Report the format produced, the
+clips in `video/raw/` and a thumbnail in `video/thumbnails/` (by default a frame extracted with ffmpeg; generated art only
+through `ai-image` with its spend approval). Report the format produced, the
 destination spec it meets, and the unpublished status.
 
 ## Verify

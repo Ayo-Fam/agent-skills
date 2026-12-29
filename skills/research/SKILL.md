@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Source-cited external research, technical comparisons and contested claims. Not for competitor, market or keyword research (a growth-research skill)."
+description: "Source-cited external research, technical comparisons, contested claims, and demand validation or positioning for a decision. Not for competitor, keyword or campaign research (a growth-research skill)."
 user-invocable: true
 argument-hint: "[topic-or-question] [market|technical|docs|deep|trend]"
 ---
@@ -16,7 +16,7 @@ Pick the FIRST row whose trigger matches; none match → **Deep**.
 
 | Question contains | Type | What runs |
 |---|---|---|
-| "competitors", "market", "landscape", "pricing of" | **Market** | competitor/market evidence; market sizing belongs to a growth-research skill |
+| "competitors", "market", "landscape", "pricing of" | **Market** | demand validation or positioning for a decision; competitor, keyword and campaign research and market sizing belong to a growth-research skill |
 | "compare", "vs", "which is better", "X or Y" | **Technical** | side-by-side matrix across shared criteria |
 | "how does X work", "docs for", "API for", "example of" | **Documentation** | official docs + code examples + community |
 | "what's trending", "industry report", "state of" | **Trend** | recent web scan + directional signals |
@@ -45,7 +45,7 @@ Pick the FIRST row whose trigger matches; none match → **Deep**.
 7. **Write the output.**
 
 **Per-type synthesis:**
-- **Market** - relevant competitors and requested positioning/pricing/strengths, with coverage gaps stated. Use a strategic framework only when it answers the question.
+- **Market** - demand and positioning evidence for the decision, with coverage gaps stated. Use a strategic framework only when it answers the question.
 - **Technical** - the requested viable options compared on matching relevant dimensions, with unknowns stated and any recommendation tied to the actual use case. Do not invent an option to meet a count.
 - **Documentation** - the documented contract and applicable version; include an example when useful and distinguish executed code from an untested illustration.
 - **Trend** - directional signals with dates, separating confirmed shifts from hype and

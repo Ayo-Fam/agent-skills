@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: books-cutover-reconciliation
-description: "Prove books system-of-record cutover and reconciliation across QBO, Zoho, AP, and opening balances. Propose corrections; the operator posts them. Excludes tax advice and receipt filing."
+description: "Prove books system-of-record cutover and reconciliation across QBO, Zoho, AP, and opening balances. The agent proposes; it executes a write only when the owner explicitly authorizes that step. Excludes tax advice and receipt filing."
 user-invocable: true
 argument-hint: "[source] [target] [as-of-date]"
 ---
@@ -34,7 +34,7 @@ Use this when the question is whether the target books are actually fit to repla
    root-cause class, proposed action. Separate current-state accuracy from historical artifacts still
    present. Anything not safe to write automatically is a **named blocker**, not a line buried in
    narrative.
-5. **Execute only replay-safe actions, and only when the operator has authorized execution for this step** (otherwise stop at the proposal: the operator posts) - checkpointed scripts, reversible record updates, deletions
+5. **Execute only replay-safe actions** (the agent proposes; it executes a write only when the owner explicitly authorizes that step; otherwise stop at the proposal) - checkpointed scripts, reversible record updates, deletions
    only where a rollback handle already exists. **A write step with no rollback path is a stop.**
 6. **Verify the retirement gate** - scoped current balances match the canonical source; operational
    forward flow works in the target; remaining blockers are explicitly named as migration blockers,
@@ -74,7 +74,8 @@ as canonical, write posture), plus the cutover verdict:
 ## Verify
 
 - Every blocking delta is assigned to a root-cause class.
-- Current target balances match the canonical source for the scoped accounts or modules.
+- For GO, current target balances match the canonical source for the scoped accounts or modules; for
+  NO-GO or PARTIAL, every delta is listed and classified.
 - Any write step used a reversible path and produced observable proof.
 - The closeout states clearly whether the source can be retired now, later, or not yet.
 
@@ -90,4 +91,4 @@ as canonical, write posture), plus the cutover verdict:
 
 ## Scope and routing details
 
-Run a system-of-record books cutover and reconciliation packet - QBO, Zoho, AP/vendor, opening-balance, and ledger-retirement proof. Use when source and target books disagree, the user asks if a migration is actually complete, or a ledger may be retired. NOT for the tax/compliance rule behind an entry (use an accounting skill), NOT for receipt OCR/renaming/filing (each company needs its own scoped procedure, kept in that company's workspace), NOT for executing the corrective posting (operator executes the write - this proposes and proves).
+Run a system-of-record books cutover and reconciliation packet - QBO, Zoho, AP/vendor, opening-balance, and ledger-retirement proof. Use when source and target books disagree, the user asks if a migration is actually complete, or a ledger may be retired. NOT for the tax/compliance rule behind an entry (use an accounting skill), NOT for receipt OCR/renaming/filing (each company needs its own scoped procedure, kept in that company's workspace), NOT for unauthorized corrective posting (the agent proposes; it executes a write only when the owner explicitly authorizes that step).

@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: code-profiler
-description: "Find and rank application performance bottlenecks (slow function, endpoint, job, render path, N+1, memory growth, scale cliffs) with measured or complexity-backed evidence. Use when code is slower than expected or /code-profiler. NOT for Core Web Vitals or page-speed audits (a website audit skill), behavior-preserving refactors (refactor), or crashes and wrong output (debug)."
+description: "Rank performance bottlenecks (slow function, endpoint, job, render path, N+1, memory growth, scale cliffs) by measured or complexity evidence. Use for slow code or /code-profiler. Not for Core Web Vitals or page speed (a website audit skill), refactors (refactor), crashes or wrong output (debug), structure review (architecture-review) or platform profilers for SwiftUI, iOS traces and Android."
 user-invocable: true
 argument-hint: "[file|symbol|route|trace] [scale]"
 ---

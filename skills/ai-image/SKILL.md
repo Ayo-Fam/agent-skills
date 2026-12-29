@@ -1,6 +1,6 @@
 ---
 name: ai-image
-description: "Generate still images (product shots, social posts, thumbnails, logos, banners, mockups, textures). Not for video (ai-video) or identity (a design skill)."
+description: "Generate still images (product shots, social posts, thumbnails, banners, mockups, textures). Not for video (ai-video), or logo and identity design (a design skill)."
 user-invocable: true
 argument-hint: "[use-case] [description] [output-dir]"
 ---
@@ -17,9 +17,12 @@ evidence, never the API's success.
    authorized tool or credential exists, stop and report that blocker; do not substitute an
    unapproved paid provider or fake the image. Each generation is a paid call: one image per
    requested ratio is fine under an authorized provider, but get the owner's approval before a
-   batch of 3+ or any retry loop, stating image count and provider.
+   batch of 3+, stating image count and provider. Regeneration is a paid call: up to 2 regenerations
+   are covered only when the approved budget includes them; otherwise ask.
 2. **Build the prompt** from the matching template; fill every `[bracket]`. Define what the viewer
    should feel or do *before* choosing a style; elements serving no purpose are noise - cut them.
+   If no template matches the use case, state the nearest template you will use, or ask for the
+   aspect ratio when none is close.
 3. **Set the aspect ratio** to the template's value for the placement.
 4. **Generate** - a single call, or for 3+ images import `generate_batch` from the batch helper (it is a
    module with no command line; see Batch generation).
@@ -68,7 +71,7 @@ is installed machine-wide, and Pillow 13 needs Python 3.11 or later, so not the 
 
 ```bash
 uv run --no-project --python '>=3.11' --with pillow==13.0.0 python "<skill-dir>/scripts/batch_images.py" --check   # preflight: prints "Pillow 13.0.0 ready"
-uv run --no-project --python '>=3.11' --with pillow==13.0.0 python your_batch_driver.py                              # the driver imports generate_batch
+PYTHONPATH="<skill-dir>/scripts" uv run --no-project --python '>=3.11' --with pillow==13.0.0 python your_batch_driver.py                              # the driver imports generate_batch
 ```
 
 Run the preflight before submitting paid work. Exit 1 with a `blocker:` line (Pillow not importable or another
@@ -120,6 +123,6 @@ written to disk that does not decode is a FAIL - regenerate, don't ship it.
 - NEVER claim an image is good without viewing the actual render - prompt inference is not evidence.
 - NEVER ship an image that fails the 10-second test; an unreadable hierarchy is a failed deliverable.
 - NEVER hardcode `GEMINI_API_KEY` or print it in logs or reports - read it from the environment.
-- NEVER start a paid batch, or regenerate after a failed 10-second test more than twice, without the owner's approval of the count and provider; a partial batch is reported, not silently resubmitted.
+- NEVER start a paid batch without the owner's approval of the count and provider. Regeneration is a paid call: up to 2 regenerations are covered only when the approved budget includes them; otherwise ask. A partial batch is reported, not silently resubmitted.
 - NEVER use a real person's likeness or another brand's logo in a prompt unless the owner supplied it and has the rights.
 - NEVER choose colors by taste when a functional role is available.

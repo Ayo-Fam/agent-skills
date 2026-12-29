@@ -1,6 +1,6 @@
 ---
 name: reverse-engineer-anything
-description: "Reverse engineer shipped binaries, apps, APKs, firmware, WASM or captures with REA. Not for source repos (code-intelligence) or your own bugs (debug)."
+description: "Reverse engineer shipped binaries, apps, APKs, firmware, WASM or captures with REA. Not for source repos (use normal repository tools) or your own bugs (debug)."
 metadata:
   version: "42"
   tool_count: 207
@@ -55,7 +55,9 @@ availability have different remedies; avoid repeating setup for all of them.
    changes, and obtain approval before setup writes configuration or installs
    Hopper. Setup normally installs the matching bundled skill too; include that
    replacement in the reviewed plan. After approval, apply the same scope with
-   `npx -y rea-agents@6.7.0 setup --client codex --yes`. Add `--install-hopper`
+   `npx -y rea-agents@6.7.0 setup --client codex --yes`. As above, an installed
+   or project-pinned version replaces 6.7.0 in both setup commands. Do not let
+   setup replace a library-managed copy of this skill. Add `--install-hopper`
    only if that separate installation was needed and explicitly approved.
 4. Restart/reconnect the affected agent. Verify that REA tools actually appear
    in the session, then resume the original investigation. If they remain

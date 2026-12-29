@@ -1,6 +1,6 @@
 ---
 name: apple-build
-description: "Build, change or debug native SwiftUI iOS/macOS apps (SwiftData, concurrency, StoreKit, xcodebuild). Not test triage alone."
+description: "Build, change or debug native SwiftUI iOS/macOS apps (SwiftData, concurrency, StoreKit, xcodebuild). Not test triage alone. Use it over plugin build skills unless one is named."
 argument-hint: "[project path or feature]"
 ---
 

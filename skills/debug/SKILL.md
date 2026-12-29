@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Diagnose a defect, regression, build failure, crash, flaky or cross-system failure, or why something happened. Not for n8n executions."
+description: "Diagnose a defect, regression, build failure, crash, flaky or cross-system failure, or why something happened. The fix itself follows tdd-workflow. Not for n8n executions or Xcode and SwiftPM test triage."
 user-invocable: true
 argument-hint: "[error-or-symptom]"
 ---

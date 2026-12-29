@@ -5,7 +5,7 @@ description: "Find secrets in named logs, configs or artifacts before sharing, a
 
 # Overview
 
-Reuse the user's scope. Detection, sanitized-copy creation, source remediation, provider rotation and external publication are separate actions; do only what was asked.
+This is the direct entry for detecting secrets in named artifacts and making sanitized copies, including for diagnostic and artifact callers; broader security review belongs to security-intelligence. Reuse the user's scope. Detection, sanitized-copy creation, source remediation, provider rotation and external publication are separate actions; do only what was asked.
 
 Deliverable: a findings report (file, line or ordinal, class, public/placeholder/likely-secret call, coverage and gaps) with no secret values or prefixes, plus, only when requested, a new restricted sanitized file with its verification result.
 

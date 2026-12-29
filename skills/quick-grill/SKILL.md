@@ -1,6 +1,6 @@
 ---
 name: quick-grill
-description: "Short interview before drafting a new capability, product or feature, or on \"grill me\". Not for fixes, refactors, copy edits, settled scope or opt-outs."
+description: "Short interview before drafting a new capability, product or feature, or on \"grill me\". Not for fixes, refactors, copy edits, settled scope or opt-outs. Not a new app's full spec (app-build-workflow)."
 user-invocable: true
 argument-hint: "[topic-or-decision-to-align-on]"
 ---
@@ -59,7 +59,7 @@ End it exactly: `Is this right? If so, I'll get started.`
 
 - Correct trigger routing: default first step before drafting new capability/product/feature
   work; explicit request; never for fixes, refactors, copy edits, settled scope or explicit
-  opt-outs.
+  opt-outs, except that an explicit grill request overrides the fix/refactor exclusion.
 - Zero questions when complete; otherwise one numbered batch of at most five material
   questions and at most one necessary follow-up. No supplied/discoverable repeats.
 - All five confirmation elements appear, with the exact ending above.
@@ -80,7 +80,7 @@ confirmation does not substitute for separately required approvals.
 
 ```text
 User: "Add a booking feature to the site."        (new capability: default first step)
-User: "Grill me before fixing the flaky deploy."   (explicit request)
+User: "Grill me before fixing the flaky deploy."   (explicit request overrides the fix/refactor exclusion)
 
 Questions (2 of 5 max, only if not already supplied/discoverable):
 1. Which failure is in scope? [a] intermittent test failures [b] registry push timeouts
