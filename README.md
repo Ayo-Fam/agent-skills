@@ -75,3 +75,7 @@ above. `python3 scripts/check.py --write` rewrites the list.
 
 [MIT](LICENSE). Material adapted from other projects is credited in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and in the skills that use it.
+
+## Local verification
+
+See [E.D.I.T.H. checks](docs/EDITH.md) for local setup and pull request verification.
